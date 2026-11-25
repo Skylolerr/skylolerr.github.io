@@ -389,6 +389,28 @@
             <p class="small muted">Add the solar as a source (<em>Solar production</em>) first; the panel says so when it is missing. The methods and the fix for each hint are in the README: <a href="https://github.com/Skylolerr/ha-energy-flow-mapper#solar-in-a-circuit-or-sub-panel">Solar in a circuit or sub panel</a>.</p>
           </div>
         </div>
+        <div class="stack solar-shots">
+          <figure class="shot">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="/assets/img/efm/solar-placed-dark-800.webp 800w, /assets/img/efm/solar-placed-dark.webp 1600w" sizes="(min-width: 1240px) 1160px, 100vw">
+              <img src="/assets/img/efm/solar-placed-light.webp" srcset="/assets/img/efm/solar-placed-light-800.webp 800w, /assets/img/efm/solar-placed-light.webp 1600w" sizes="(min-width: 1240px) 1160px, 100vw" alt="Energy Flow Mapper with a placed solar: the block Balcony solar, 620 W, in the solar colour sits below the circuit Garage, 4.14 kW, next to the EV charger; the free sensors column still offers Roof solar: where does it feed in?" width="1600" height="833" loading="lazy">
+            </picture>
+            <figcaption><b>Placed solar:</b> Balcony solar sits below Garage, the circuit it feeds into, and Garage shows what its devices really use.</figcaption>
+          </figure>
+          <figure class="shot anim">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/efm/solar-drag-still.webp">
+              <img src="/assets/img/efm/solar-drag.webp" alt="Dragging the Balcony solar block from the free sensors onto the Garage circuit: the circuits it can go to light up, and the block then sits in the solar colour below Garage" width="1440" height="820" loading="lazy">
+            </picture>
+            <img class="anim-still" src="/assets/img/efm/solar-drag-still.webp" alt="Dragging the Balcony solar block from the free sensors onto the Garage circuit: the circuits it can go to light up, and the block then sits in the solar colour below Garage" width="1440" height="820" loading="lazy">
+            <label class="anim-pause"><input type="checkbox">Pause animation</label>
+            <figcaption><b>Drag the solar block</b> onto its circuit; the circuits it can go to light up.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/img/efm/solar-dialog.webp" alt="The dialog Solar feeds into Garage: the solar to use and four ways to build the gross meter, EM meter (suggested), plug or switch (not verified), net meter (not offered) and from power, with the meters' statistics of the last days" width="1200" height="625" loading="lazy">
+            <figcaption><b>Solar feeds in here…</b> suggests a method that fits the meter and shows why the others do not.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -442,6 +464,14 @@ show_types: true       # marks on helpers and external statistics (off by defaul
               <img src="/assets/img/efm/fold-light.webp" alt="Energy Flow Mapper with the free sensors column folded to a slim strip with its count, giving the diagram more room" width="1200" height="625" loading="lazy">
             </picture>
             <figcaption><b>Folded free sensors:</b> a slim strip with the count, more room for the diagram.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/img/efm/solar-free.webp" alt="The free sensors column with two solar blocks, Roof solar: where does it feed in? and Balcony solar: where does it feed in?, each with a Choose circuit… button" width="1200" height="625" loading="lazy">
+            <figcaption><b>Solar blocks:</b> each solar waits in the free sensors until it is placed.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/img/efm/hint.webp" alt="A hint at the Office circuit, shown with an info mark at its block: its device also counts returned energy, so a solar may feed into the circuit; the details offer Solar feeds in here… and Dismiss" width="1200" height="625" loading="lazy">
+            <figcaption><b>Hints:</b> an info mark at the block, with a button that fixes it and Dismiss.</figcaption>
           </figure>
           <figure class="shot">
             <img src="/assets/img/efm/vertical.webp" alt="The vertical diagram: sources on the left, then Home and the devices of each level stacked below each other, with the buttons Horizontal and Vertical above it" width="1200" height="585" loading="lazy">

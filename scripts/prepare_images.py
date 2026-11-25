@@ -41,6 +41,7 @@ STILLS = (
     ("efm", "drag", (31,)),  # the coffee machine on its way to Office, targets lit
     ("efm", "tabs", (18, 24, 29)),  # the water tab
     ("efm", "groups", (138, 144, 150)),  # both groups collapsed, Basement with its sum
+    ("efm", "solar-drag", (54,)),  # Balcony solar placed below Garage
     ("dc", "buttons", (25, 27, 32)),  # +5 reached today's goal, with Undo in the message
     ("dc", "input", (26,)),  # the input with 32 typed
     ("dc", "catch-up", (38, 42, 46)),  # Deficit made up
@@ -179,6 +180,7 @@ def main() -> None:
     parser.add_argument("--efm-site", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-090")
     parser.add_argument("--efm-sources", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-092")
     parser.add_argument("--efm-0100", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0100")
+    parser.add_argument("--efm-0110", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0110")
     parser.add_argument("--derived", action="store_true", help="only rebuild the crops and stills")
     args = parser.parse_args()
     if args.derived:
@@ -209,6 +211,12 @@ def main() -> None:
         for name in ("mark-helpers", "fold"):
             webp(args.efm_0100 / f"{name}-{theme}.png", IMG / "efm" / f"{name}-{theme}.webp", 1200)
     webp(args.efm_sources / "phone-sources-dark.png", IMG / "efm" / "phone-sources.webp", 412)
+    for theme in ("light", "dark"):
+        webp(args.efm_0110 / f"solar-placed-{theme}.png", IMG / "efm" / f"solar-placed-{theme}.webp", 1600)
+        webp(args.efm_0110 / f"solar-placed-{theme}.png", IMG / "efm" / f"solar-placed-{theme}-800.webp", 800)
+    for name in ("solar-free-dark", "solar-dialog-dark", "hint-dark"):
+        webp(args.efm_0110 / f"{name}.png", IMG / "efm" / f"{name.removesuffix('-dark')}.webp", 1200)
+    animated_webp(args.efm_0110 / "solar-drag.gif", IMG / "efm" / "solar-drag.webp")
     for name in ("periods", "drag", "tabs"):
         animated_webp(efm / f"{name}.gif", IMG / "efm" / f"{name}.webp")
     animated_webp(efm / "groups.gif", IMG / "efm" / "groups.webp")  # full size: scaling blurs the text and makes the file bigger

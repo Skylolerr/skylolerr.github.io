@@ -939,6 +939,15 @@ figcaption b {
   grid-column: 1 / -1;
 }
 
+/* Energy Flow Mapper: the screenshots below the solar section's text */
+.solar-shots {
+  margin-top: 48px;
+}
+
+#solar .feature-list + p {
+  margin-top: 24px;
+}
+
 @media (prefers-color-scheme: dark) {
   .stack img {
     filter: brightness(0.86);

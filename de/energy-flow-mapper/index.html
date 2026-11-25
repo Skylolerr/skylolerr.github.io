@@ -390,6 +390,28 @@
             <p class="small muted">Lege die Solaranlage zuerst als Quelle für den Solar-Ertrag an; fehlt sie, sagt es das Panel. Die Methoden und was bei jedem Hinweis zu tun ist, stehen im README (auf Englisch): <a href="https://github.com/Skylolerr/ha-energy-flow-mapper#solar-in-a-circuit-or-sub-panel">Solar in a circuit or sub panel</a>.</p>
           </div>
         </div>
+        <div class="stack solar-shots">
+          <figure class="shot">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="/assets/img/efm/solar-placed-dark-800.webp 800w, /assets/img/efm/solar-placed-dark.webp 1600w" sizes="(min-width: 1240px) 1160px, 100vw">
+              <img src="/assets/img/efm/solar-placed-light.webp" srcset="/assets/img/efm/solar-placed-light-800.webp 800w, /assets/img/efm/solar-placed-light.webp 1600w" sizes="(min-width: 1240px) 1160px, 100vw" alt="Energy Flow Mapper mit einer platzierten Solaranlage: Der Block Balcony solar, 620 W, sitzt in der Solar-Farbe unter dem Stromkreis Garage, 4,14 kW, neben dem EV charger; die Spalte der freien Sensoren bietet noch Roof solar: where does it feed in? an" width="1600" height="833" loading="lazy">
+            </picture>
+            <figcaption><b>Platzierte Solaranlage:</b> Balcony solar sitzt unter Garage, dem Stromkreis, in den sie einspeist, und Garage zeigt, was seine Geräte wirklich verbrauchen.</figcaption>
+          </figure>
+          <figure class="shot anim">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/efm/solar-drag-still.webp">
+              <img src="/assets/img/efm/solar-drag.webp" alt="Der Block Balcony solar wird aus den freien Sensoren auf den Stromkreis Garage gezogen: Die möglichen Stromkreise leuchten auf, danach sitzt der Block in der Solar-Farbe unter Garage" width="1440" height="820" loading="lazy">
+            </picture>
+            <img class="anim-still" src="/assets/img/efm/solar-drag-still.webp" alt="Der Block Balcony solar wird aus den freien Sensoren auf den Stromkreis Garage gezogen: Die möglichen Stromkreise leuchten auf, danach sitzt der Block in der Solar-Farbe unter Garage" width="1440" height="820" loading="lazy">
+            <label class="anim-pause"><input type="checkbox">Animation anhalten</label>
+            <figcaption><b>Den Solar-Block</b> auf seinen Stromkreis ziehen; die möglichen Stromkreise leuchten auf.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/img/efm/solar-dialog.webp" alt="Der Dialog Solar feeds into Garage: die Solaranlage und vier Wege für den Brutto-Zähler, EM meter (vorgeschlagen), plug or switch (nicht geprüft), net meter (nicht angeboten) und from power, mit den Statistiken der Zähler der letzten Tage" width="1200" height="625" loading="lazy">
+            <figcaption><b>Solar speist hier ein…</b> schlägt eine Methode vor, die zum Zähler passt, und sagt, warum die anderen nicht passen.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -443,6 +465,14 @@ show_types: true       # Zeichen bei Helfern und externen Statistiken (Standard:
               <img src="/assets/img/efm/fold-light.webp" alt="Energy Flow Mapper mit der Spalte Free sensors, eingeklappt zu einem schmalen Streifen mit der Anzahl, damit das Diagramm mehr Platz hat" width="1200" height="625" loading="lazy">
             </picture>
             <figcaption><b>Freie Sensoren eingeklappt:</b> ein schmaler Streifen mit der Anzahl, mehr Platz für das Diagramm.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/img/efm/solar-free.webp" alt="Die Spalte der freien Sensoren mit zwei Solar-Blöcken, Roof solar: where does it feed in? und Balcony solar: where does it feed in?, je mit einem Knopf Choose circuit…" width="1200" height="625" loading="lazy">
+            <figcaption><b>Solar-Blöcke:</b> Jede Solaranlage wartet bei den freien Sensoren, bis sie platziert ist.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/img/efm/hint.webp" alt="Ein Hinweis beim Stromkreis Office mit einem Info-Zeichen an seinem Block: Sein Gerät zählt auch zurückgespeiste Energie, also könnte eine Solaranlage in den Stromkreis einspeisen; die Details bieten Solar feeds in here… und Dismiss an" width="1200" height="625" loading="lazy">
+            <figcaption><b>Hinweise:</b> ein Info-Zeichen am Block, mit einem Knopf zum Beheben und Ausblenden.</figcaption>
           </figure>
           <figure class="shot">
             <img src="/assets/img/efm/vertical.webp" alt="Das vertikale Diagramm: Quellen links, dann das Zuhause und die Geräte jeder Ebene untereinander, darüber die Knöpfe Horizontal und Vertikal" width="1200" height="585" loading="lazy">
