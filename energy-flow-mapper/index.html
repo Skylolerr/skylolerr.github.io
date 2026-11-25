@@ -65,7 +65,12 @@
           "Power now and energy per period on every source",
           "Made for phones: the diagram fills the screen",
           "Mark helpers and external statistics (optional)",
-          "Fold the free sensors for more room"
+          "Fold the free sensors for more room",
+          "Solar in a circuit or sub panel: a guided gross meter with four methods",
+          "Place a solar at the circuit it feeds into",
+          "Set the power sensors of devices and sources",
+          "Replace a device's meter in one step",
+          "Hints at blocks, with a fix and Dismiss"
         ],
         "license": "https://opensource.org/license/mit",
         "isAccessibleForFree": true,
@@ -102,8 +107,13 @@
           },
           {
             "@type": "Question",
+            "name": "My balcony solar feeds into a circuit. How do I count it right?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Add the solar as a source first (Solar production). Its block then shows in the free sensors: drag it onto the circuit it feeds into, or use Choose circuit… on a phone. Solar feeds in here… builds the circuit's gross meter, what its devices really use, with a method that fits its meter, such as drawn − returned + solar for a Shelly Pro EM, and puts it in the device's place in your draft. It creates ordinary Home Assistant helpers, and a safety net shows a hint when the gross meter looks wrong." }
+          },
+          {
+            "@type": "Question",
             "name": "Why does a source show no power?",
-            "acceptedAnswer": { "@type": "Answer", "text": "The power now comes from the power sensor that Home Assistant's energy settings have for that source. If a grid, solar or battery source has none there, it shows no value now; that is not an error. Add the power sensor in Home Assistant's energy settings and the value appears. Today, 7 days and 30 days show the energy anyway." }
+            "acceptedAnswer": { "@type": "Answer", "text": "The power now comes from the power sensor that Home Assistant's energy settings have for that source. If a grid, solar or battery source has none there, it shows no value now; that is not an error. Add the power sensor in Home Assistant's energy settings, or in the panel (tap the source → Power sensor …), and the value appears. Today, 7 days and 30 days show the energy anyway." }
           },
           {
             "@type": "Question",
@@ -128,7 +138,7 @@
           {
             "@type": "Question",
             "name": "How do I add up several meters into one sum meter?",
-            "acceptedAnswer": { "@type": "Answer", "text": "In the ⋮ menu of a group, choose Create sum meter, or use the ⋮ menu of a device to pick sensors freely. Energy Flow Mapper creates an ordinary Home Assistant sum helper with ignore non-numeric off, so a member that is briefly unavailable makes the sum unavailable instead of letting it drop. When every device in the sum has a power or flow sensor, a power or flow sum is created too. This also helps with a sub panel that has its own solar: if the sub panel's meter counts both ways, the gross meter is sub panel plus solar; if it only counts what it draws (many Shelly meters), the gross value is drawn minus returned plus solar, which needs a template helper." }
+            "acceptedAnswer": { "@type": "Answer", "text": "In the ⋮ menu of a group, choose Create sum meter, or use the ⋮ menu of a device to pick sensors freely. Energy Flow Mapper creates an ordinary Home Assistant sum helper with ignore non-numeric off, so a member that is briefly unavailable makes the sum unavailable instead of letting it drop. When every device in the sum has a power or flow sensor, a power or flow sum is created too. For a circuit or sub panel with its own solar, use Solar feeds in here… instead: a sum with a solar is not created." }
           },
           {
             "@type": "Question",
@@ -168,7 +178,7 @@
           {
             "@type": "Question",
             "name": "The Marketplace or HACS does not find Energy Flow Mapper. What can I do?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Energy Flow Mapper is in the default catalog. On Home Assistant 2026.11 or newer, open Settings → Marketplace and search for it; on 2026.10, search in HACS. Right after a release it can take a few hours to show up; the Open in Marketplace button on this page also works. If it still does not appear, add the repository by hand: in the Marketplace choose Add from link (this needs a GitHub sign-in), in HACS open the ⋮ menu and choose Custom repositories with the type Integration. Enter https://github.com/Skylolerr/ha-energy-flow-mapper, then install it; with HACS, restart Home Assistant afterwards." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Energy Flow Mapper is in the default catalog. On Home Assistant 2026.11 or newer, open Settings → Marketplace and search for it (category Energy → Meters & monitoring); on 2026.10, search in HACS. Right after a release it can take a few hours to show up; the Open in Marketplace button on this page also works. If it still does not appear, add the repository by hand: in the Marketplace choose Add from link (this needs a GitHub sign-in), in HACS open the ⋮ menu and choose Custom repositories with the type Integration. Enter https://github.com/Skylolerr/ha-energy-flow-mapper, then install it; with HACS, restart Home Assistant afterwards." }
           },
           {
             "@type": "Question",
@@ -326,6 +336,7 @@
               <li><strong class="lead-in">The whole home</strong>Home shows what the house used, measured by the home meter or calculated from grid, solar and battery. Below it, the untracked consumption that no device covers yet, and how much the devices cover, such as 72% covered by devices.</li>
               <li><strong class="lead-in">Live power and energy per period</strong>Now, today, 7 or 30 days, including untracked consumption. A child device without a value counts as nothing, and the block names it: 44 W · without TV backlight.</li>
               <li><strong class="lead-in">Values on the sources</strong>Grid, solar, battery and the home meter show their power now or their energy in the period, water its flow or volume. As on the devices, the value comes first, then the sensor name.</li>
+              <li><strong class="lead-in">Hints</strong>An info mark at a block, with the text, a button that fixes it and <em>Dismiss</em>, for example when a power sensor is not set or a solar may feed into a circuit.</li>
               <li><strong class="lead-in">Mark helpers</strong>Optional: a small mark on meters that are helpers (∫ integral, Σ group, { } template, utility meter) or external statistics, in the panel and on the card.</li>
               <li><strong class="lead-in">Home Assistant's own checks</strong>Sensor unavailable, wrong unit, negative state …: marked at the device, source or home meter, in Home Assistant's own words.</li>
               <li><strong class="lead-in">Plausibility warnings</strong>When child devices used clearly more than their upstream device, or the devices more than the home, usually a wrong assignment.</li>
@@ -343,7 +354,9 @@
               <li><strong class="lead-in">Home meter</strong>With Home Assistant 2026.11 or newer: assign, replace or remove it at Home, or turn your main meter device into it.</li>
               <li><strong class="lead-in">Suggestions from child devices</strong>Where an integration registers a device as part of another one, the panel suggests including it there: Apply or Ignore. Nothing changes by itself.</li>
               <li><strong class="lead-in">Create meter</strong>Turns a power or flow sensor into an ordinary integral helper.</li>
-              <li><strong class="lead-in">Sum meters</strong>Turn a group, or sensors you pick, into a real meter: an ordinary Home Assistant sum helper. Groups themselves change nothing in the energy settings.</li>
+              <li><strong class="lead-in">Power sensors</strong>Set or change the power sensor of a device or a source right in the panel, for grid and battery in Home Assistant's three variants.</li>
+              <li><strong class="lead-in">Replace with …</strong>Another meter takes a device's place in one step, with its upstream device, child devices and group.</li>
+              <li><strong class="lead-in">Sum meters</strong>Turn a group, or sensors you pick, into a real meter: an ordinary Home Assistant sum helper. Groups themselves change nothing in the energy settings. A sum with a solar is not created: <em>Solar feeds in here…</em> does that right.</li>
               <li><strong class="lead-in">Draft, check, save</strong>With undo, a list of changes and a backup before every write. An unsaved draft survives leaving the panel, and <em>Show</em> takes you to what prevents saving. Problems that were already in your settings no longer block it.</li>
             </ul>
           </div>
@@ -357,6 +370,23 @@
               <li><strong class="lead-in">Made for phones</strong>Also in the Home Assistant app: the diagram fills the screen, the tools sit behind <em>Tools</em>, and a tap opens a group.</li>
               <li><strong class="lead-in">English, German, French and Italian</strong>Light and dark theme.</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solar" aria-labelledby="solar-title">
+      <div class="wrap">
+        <div class="split split-5-7">
+          <h2 id="solar-title">Solar in a circuit or sub panel</h2>
+          <div>
+            <p>A balcony solar or a micro inverter that feeds into a circuit is used by the devices there before it reaches the circuit's meter. The meter shows too little or even goes negative, and the child devices seem to use more than their circuit. Energy Flow Mapper builds the circuit's gross meter, what its devices really use, and keeps an eye on it.</p>
+            <ul class="feature-list">
+              <li><strong class="lead-in">The solar block</strong>Each solar source gets a block in the free sensors: <em>Roof solar: where does it feed in?</em> Drag it onto the circuit the solar feeds into, or tap <em>Choose circuit…</em> on a phone. It then sits in the solar colour below that circuit, in the diagram, the list, the dashboard card and the saved image. Placing changes no energy settings.</li>
+              <li><strong class="lead-in">Solar feeds in here…</strong>A guided setup builds the gross meter with a method that fits the circuit's meter: EM meter (drawn − returned + solar), plug or switch (energy − 2 × returned + solar), net meter (meter + solar) or from power. It suggests the method from known Shelly devices and the meter's history, and it creates ordinary Home Assistant helpers.</li>
+              <li><strong class="lead-in">Safety net</strong>A hint at the gross meter when an hour is clearly off, when it had no value for more than an hour, or when the solar's helper counted clearly more or less than the solar over a day.</li>
+            </ul>
+            <p class="small muted">Add the solar as a source (<em>Solar production</em>) first; the panel says so when it is missing. The methods and the fix for each hint are in the README: <a href="https://github.com/Skylolerr/ha-energy-flow-mapper#solar-in-a-circuit-or-sub-panel">Solar in a circuit or sub panel</a>.</p>
           </div>
         </div>
       </div>
@@ -516,8 +546,12 @@ show_types: true       # marks on helpers and external statistics (off by defaul
             <div class="answer"><p>Home Assistant 2026.11 added a home meter for the whole home. In Energy Flow Mapper, drop a free sensor on <strong>+ Home meter</strong> at Home, or tap <strong>+ Home meter</strong> and choose one. If one of your devices already is your main meter, drag it onto <strong>+ Home meter</strong> or choose <strong>⋮</strong> → <strong>Use as home meter</strong>: its child devices move up a level and it keeps its name. Home then shows what the house used, and <strong>Untracked consumption</strong> below Home shows what no device covers yet. On Home Assistant 2026.10, Home calculates the consumption of a period from grid, solar and battery instead. A meter whose data is hours behind, for example from a utility portal, gives no home value instead of a misleading one.</p></div>
           </details>
           <details>
+            <summary><h3>My balcony solar feeds into a circuit. How do I count it right?</h3></summary>
+            <div class="answer"><p>Add the solar as a source first (<strong>Solar production</strong>). Its block then shows in the free sensors: drag it onto the circuit it feeds into, or use <strong>Choose circuit…</strong> on a phone. <strong>Solar feeds in here…</strong> builds the circuit's gross meter, what its devices really use, with a method that fits its meter, such as <em>drawn − returned + solar</em> for a Shelly Pro EM, and puts it in the device's place in your draft. It creates ordinary Home Assistant helpers, and a safety net shows a hint when the gross meter looks wrong. Details: <a href="https://github.com/Skylolerr/ha-energy-flow-mapper#solar-in-a-circuit-or-sub-panel">Solar in a circuit or sub panel</a>.</p></div>
+          </details>
+          <details>
             <summary><h3>Why does a source show no power?</h3></summary>
-            <div class="answer"><p>The power now comes from the power sensor that Home Assistant's energy settings have for that source. If a grid, solar or battery source has none there, it shows no value now; that is not an error. Add the power sensor in Home Assistant's energy settings and the value appears. <strong>Today</strong>, <strong>7 days</strong> and <strong>30 days</strong> show the energy anyway.</p></div>
+            <div class="answer"><p>The power now comes from the power sensor that Home Assistant's energy settings have for that source. If a grid, solar or battery source has none there, it shows no value now; that is not an error. Add the power sensor in Home Assistant's energy settings, or in the panel (tap the source → Power sensor …), and the value appears. <strong>Today</strong>, <strong>7 days</strong> and <strong>30 days</strong> show the energy anyway.</p></div>
           </details>
           <details>
             <summary><h3>Does Energy Flow Mapper work on a phone?</h3></summary>
@@ -537,7 +571,7 @@ show_types: true       # marks on helpers and external statistics (off by defaul
           </details>
           <details>
             <summary><h3>How do I add up several meters into one sum meter?</h3></summary>
-            <div class="answer"><p>In the <strong>⋮</strong> menu of a group, choose <strong>Create sum meter</strong>, or use the <strong>⋮</strong> menu of a device to pick sensors freely. Energy Flow Mapper creates an ordinary Home Assistant sum helper with <em>ignore non-numeric</em> off, so a member that is briefly unavailable makes the sum unavailable instead of letting it drop. When every device in the sum has a power or flow sensor, a power or flow sum is created too. This also helps with a sub panel that has its own solar: if the sub panel's meter counts both ways, the gross meter is sub panel plus solar; if it only counts what it draws (many Shelly meters), the gross value is drawn minus returned plus solar, which needs a template helper.</p></div>
+            <div class="answer"><p>In the <strong>⋮</strong> menu of a group, choose <strong>Create sum meter</strong>, or use the <strong>⋮</strong> menu of a device to pick sensors freely. Energy Flow Mapper creates an ordinary Home Assistant sum helper with <em>ignore non-numeric</em> off, so a member that is briefly unavailable makes the sum unavailable instead of letting it drop. When every device in the sum has a power or flow sensor, a power or flow sum is created too. For a circuit or sub panel with its own solar, use Solar feeds in here… instead: a sum with a solar is not created.</p></div>
           </details>
           <details>
             <summary><h3>Is Energy Flow Mapper just another energy card?</h3></summary>
@@ -569,7 +603,7 @@ show_types: true       # marks on helpers and external statistics (off by defaul
           </details>
           <details>
             <summary><h3>The Marketplace or HACS does not find Energy Flow Mapper. What can I do?</h3></summary>
-            <div class="answer"><p>Energy Flow Mapper is in the default catalog. On Home Assistant 2026.11 or newer, open Settings → <strong>Marketplace</strong> and search for it; on 2026.10, search in <strong>HACS</strong>. Right after a release it can take a few hours to show up; the <a href="#install">Open in Marketplace</a> button on this page also works. If it still does not appear, add the repository by hand: in the Marketplace choose <strong>Add from link</strong> (this needs a GitHub sign-in), in HACS open the <strong>⋮</strong> menu and choose <strong>Custom repositories</strong> with the type <strong>Integration</strong>. Enter <code>https://github.com/Skylolerr/ha-energy-flow-mapper</code>, then install it; with HACS, restart Home Assistant afterwards.</p></div>
+            <div class="answer"><p>Energy Flow Mapper is in the default catalog. On Home Assistant 2026.11 or newer, open Settings → <strong>Marketplace</strong> and search for it (category <em>Energy → Meters &amp; monitoring</em>); on 2026.10, search in <strong>HACS</strong>. Right after a release it can take a few hours to show up; the <a href="#install">Open in Marketplace</a> button on this page also works. If it still does not appear, add the repository by hand: in the Marketplace choose <strong>Add from link</strong> (this needs a GitHub sign-in), in HACS open the <strong>⋮</strong> menu and choose <strong>Custom repositories</strong> with the type <strong>Integration</strong>. Enter <code>https://github.com/Skylolerr/ha-energy-flow-mapper</code>, then install it; with HACS, restart Home Assistant afterwards.</p></div>
           </details>
           <details>
             <summary><h3>The card shows "Custom element doesn't exist". What is wrong?</h3></summary>

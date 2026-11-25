@@ -66,7 +66,12 @@
           "Leistung jetzt und Energie pro Zeitraum bei jeder Quelle",
           "Fürs Handy gemacht: das Diagramm füllt den Bildschirm",
           "Helfer und externe Statistiken markieren (optional)",
-          "Freie Sensoren einklappen für mehr Platz"
+          "Freie Sensoren einklappen für mehr Platz",
+          "Solaranlage in einem Stromkreis: geführter Brutto-Zähler mit vier Methoden",
+          "Solaranlage beim Stromkreis platzieren, in den sie einspeist",
+          "Leistungssensoren von Geräten und Quellen setzen",
+          "Den Zähler eines Geräts in einem Schritt ersetzen",
+          "Hinweise an Blöcken, mit Lösung und Ausblenden"
         ],
         "license": "https://opensource.org/license/mit",
         "isAccessibleForFree": true,
@@ -103,8 +108,13 @@
           },
           {
             "@type": "Question",
+            "name": "Meine Balkon-Solaranlage speist in einen Stromkreis ein. Wie zähle ich richtig?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Lege die Solaranlage zuerst als Quelle an (Solar-Ertrag). Ihr Block erscheint dann bei den freien Sensoren: Zieh ihn auf den Stromkreis, in den sie einspeist, oder nimm auf dem Handy «Stromkreis wählen…». «Solar speist hier ein…» baut den Brutto-Zähler des Stromkreises, also was seine Geräte wirklich verbrauchen, mit einer Methode, die zu seinem Zähler passt, etwa Bezug − Rückspeisung + Solar für einen Shelly Pro EM, und setzt ihn im Entwurf an die Stelle des Geräts. Sie legt gewöhnliche Helfer von Home Assistant an, und ein Sicherheitsnetz zeigt einen Hinweis, wenn der Brutto-Zähler nicht stimmt." }
+          },
+          {
+            "@type": "Question",
             "name": "Warum zeigt eine Quelle keine Leistung?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Die Leistung jetzt kommt vom Leistungssensor, den die Energie-Einstellungen von Home Assistant für diese Quelle haben. Hat eine Netz-, Solar- oder Batteriequelle dort keinen, zeigt sie jetzt keinen Wert; das ist kein Fehler. Trag den Leistungssensor in den Energie-Einstellungen von Home Assistant ein, dann erscheint der Wert. Heute, 7 Tage und 30 Tage zeigen die Energie trotzdem." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Die Leistung jetzt kommt vom Leistungssensor, den die Energie-Einstellungen von Home Assistant für diese Quelle haben. Hat eine Netz-, Solar- oder Batteriequelle dort keinen, zeigt sie jetzt keinen Wert; das ist kein Fehler. Trag den Leistungssensor in den Energie-Einstellungen von Home Assistant ein oder setze ihn im Panel (Quelle antippen → Leistungssensor …), dann erscheint der Wert. Heute, 7 Tage und 30 Tage zeigen die Energie trotzdem." }
           },
           {
             "@type": "Question",
@@ -129,7 +139,7 @@
           {
             "@type": "Question",
             "name": "Wie fasse ich mehrere Zähler zu einem Summen-Zähler zusammen?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Wähle im Menü ⋮ einer Gruppe «Summen-Zähler erstellen», oder wähle im Menü ⋮ eines Geräts die Sensoren frei. Energy Flow Mapper legt einen gewöhnlichen Summen-Helfer von Home Assistant an, der nicht-numerische Werte nicht ignoriert: Ist ein Mitglied kurz nicht verfügbar, ist die Summe nicht verfügbar, statt einzubrechen. Hat jedes Gerät in der Summe einen Leistungs- oder Durchflusssensor, entsteht auch eine Leistungs- oder Durchflusssumme. Das hilft auch bei einer Unterverteilung mit eigener Solaranlage: Zählt ihr Zähler in beide Richtungen, ist der Bruttozähler Unterverteilung plus Solar; zählt er nur, was sie bezieht (wie viele Shelly-Zähler), ist der Bruttowert Bezug minus Rücklieferung plus Solar, und dafür braucht es einen Template-Helfer." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Wähle im Menü ⋮ einer Gruppe «Summen-Zähler erstellen», oder wähle im Menü ⋮ eines Geräts die Sensoren frei. Energy Flow Mapper legt einen gewöhnlichen Summen-Helfer von Home Assistant an, der nicht-numerische Werte nicht ignoriert: Ist ein Mitglied kurz nicht verfügbar, ist die Summe nicht verfügbar, statt einzubrechen. Hat jedes Gerät in der Summe einen Leistungs- oder Durchflusssensor, entsteht auch eine Leistungs- oder Durchflusssumme. Für einen Stromkreis oder eine Unterverteilung mit eigener Solaranlage nimmst du stattdessen «Solar speist hier ein…»: Eine Summe mit einer Solaranlage wird nicht erstellt." }
           },
           {
             "@type": "Question",
@@ -169,7 +179,7 @@
           {
             "@type": "Question",
             "name": "Der Marketplace oder HACS findet Energy Flow Mapper nicht. Was kann ich tun?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Energy Flow Mapper ist im Standardkatalog. Ab Home Assistant 2026.11 öffnest du Einstellungen → Marketplace und suchst danach; mit 2026.10 suchst du in HACS. Direkt nach einer Veröffentlichung kann es ein paar Stunden dauern, bis es erscheint; der Knopf «Im Marketplace öffnen» auf dieser Seite funktioniert auch. Erscheint es dann immer noch nicht, füge das Repository von Hand hinzu: im Marketplace mit «Über Link hinzufügen» (dafür braucht es eine Anmeldung bei GitHub), in HACS über das Menü ⋮ und «Benutzerdefinierte Repositories» mit dem Typ Integration. Gib https://github.com/Skylolerr/ha-energy-flow-mapper ein und installiere es; mit HACS startest du Home Assistant danach neu." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Energy Flow Mapper ist im Standardkatalog. Ab Home Assistant 2026.11 öffnest du Einstellungen → Marketplace und suchst danach (Kategorie Energy → Meters & monitoring); mit 2026.10 suchst du in HACS. Direkt nach einer Veröffentlichung kann es ein paar Stunden dauern, bis es erscheint; der Knopf «Im Marketplace öffnen» auf dieser Seite funktioniert auch. Erscheint es dann immer noch nicht, füge das Repository von Hand hinzu: im Marketplace mit «Über Link hinzufügen» (dafür braucht es eine Anmeldung bei GitHub), in HACS über das Menü ⋮ und «Benutzerdefinierte Repositories» mit dem Typ Integration. Gib https://github.com/Skylolerr/ha-energy-flow-mapper ein und installiere es; mit HACS startest du Home Assistant danach neu." }
           },
           {
             "@type": "Question",
@@ -327,6 +337,7 @@
               <li><strong class="lead-in">Das ganze Zuhause</strong>Das Zuhause zeigt, was das Haus verbraucht hat, gemessen vom Hauszähler oder berechnet aus Netz, Solar und Batterie. Darunter der nicht erfasste Verbrauch, den noch kein Gerät abdeckt, und wie viel die Geräte abdecken, etwa 72 % von Geräten erfasst.</li>
               <li><strong class="lead-in">Leistung live und Energie pro Zeitraum</strong>Jetzt, heute, 7 oder 30 Tage, auch der nicht erfasste Verbrauch. Ein Untergerät ohne Wert zählt als nichts, und der Block nennt es: 44 W · ohne TV Backlight.</li>
               <li><strong class="lead-in">Werte bei den Quellen</strong>Netz, Solar, Batterie und der Hauszähler zeigen ihre Leistung jetzt oder ihre Energie im Zeitraum, Wasser seinen Durchfluss oder seine Menge. Wie bei den Geräten steht der Wert vor dem Sensornamen.</li>
+              <li><strong class="lead-in">Hinweise</strong>Ein Info-Zeichen an einem Block, mit Text, einem Knopf zum Beheben und <em>Ausblenden</em>, etwa wenn ein Leistungssensor fehlt oder eine Solaranlage in einen Stromkreis einspeisen könnte.</li>
               <li><strong class="lead-in">Helfer markieren</strong>Auf Wunsch ein kleines Zeichen bei Zählern, die Helfer sind (∫ Integral, Σ Gruppe, { } Template, Verbrauchszähler) oder externe Statistiken, im Panel und auf der Karte.</li>
               <li><strong class="lead-in">Prüfungen von Home Assistant</strong>Sensor nicht verfügbar, falsche Einheit, negativer Zustand …: markiert beim Gerät, bei der Quelle oder beim Hauszähler, mit den Worten von Home Assistant.</li>
               <li><strong class="lead-in">Plausibilitätswarnungen</strong>Wenn Untergeräte deutlich mehr verbraucht haben als ihr vorgelagertes Gerät oder die Geräte mehr als das Zuhause, meist eine falsche Zuordnung.</li>
@@ -344,7 +355,9 @@
               <li><strong class="lead-in">Hauszähler</strong>Ab Home Assistant 2026.11: beim Zuhause zuordnen, ersetzen oder entfernen, oder dein Gerät mit dem Hauptzähler dazu machen.</li>
               <li><strong class="lead-in">Vorschläge aus Untergeräten</strong>Meldet eine Integration ein Gerät als Teil eines anderen, schlägt das Panel vor, es dort einzuordnen: Übernehmen oder Ignorieren. Von selbst ändert sich nichts.</li>
               <li><strong class="lead-in">Zähler anlegen</strong>Macht aus einem Leistungs- oder Durchflusssensor einen gewöhnlichen Integral-Helfer.</li>
-              <li><strong class="lead-in">Summen-Zähler</strong>Aus einer Gruppe oder aus Sensoren deiner Wahl wird ein echter Zähler: ein gewöhnlicher Summen-Helfer von Home Assistant. Die Gruppen selbst ändern nichts an den Energie-Einstellungen.</li>
+              <li><strong class="lead-in">Leistungssensoren</strong>Den Leistungssensor eines Geräts oder einer Quelle direkt im Panel setzen oder ändern, bei Netz und Batterie in den drei Varianten von Home Assistant.</li>
+              <li><strong class="lead-in">Ersetzen durch …</strong>Ein anderer Zähler übernimmt in einem Schritt den Platz eines Geräts, mit seinem vorgelagerten Gerät, seinen Untergeräten und seiner Gruppe.</li>
+              <li><strong class="lead-in">Summen-Zähler</strong>Aus einer Gruppe oder aus Sensoren deiner Wahl wird ein echter Zähler: ein gewöhnlicher Summen-Helfer von Home Assistant. Die Gruppen selbst ändern nichts an den Energie-Einstellungen. Eine Summe mit einer Solaranlage wird nicht erstellt: Das macht <em>Solar speist hier ein…</em> richtig.</li>
               <li><strong class="lead-in">Entwurf, Prüfung, Speichern</strong>Mit Rückgängig, Liste der Änderungen und einer Sicherung vor jedem Schreiben. Ein ungespeicherter Entwurf bleibt erhalten, wenn du das Panel verlässt, und <em>Zeigen</em> führt dich zu dem, was das Speichern verhindert. Probleme, die schon vorher in deinen Einstellungen waren, verhindern es nicht mehr.</li>
             </ul>
           </div>
@@ -358,6 +371,23 @@
               <li><strong class="lead-in">Fürs Handy gemacht</strong>Auch in der Home-Assistant-App: Das Diagramm füllt den Bildschirm, die Werkzeuge liegen hinter <em>Werkzeuge</em>, und ein Tippen öffnet eine Gruppe.</li>
               <li><strong class="lead-in">Deutsch, Englisch, Französisch und Italienisch</strong>Helles und dunkles Design.</li>
             </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solar" aria-labelledby="solar-title">
+      <div class="wrap">
+        <div class="split split-5-7">
+          <h2 id="solar-title">Solaranlage in einem Stromkreis oder einer Unterverteilung</h2>
+          <div>
+            <p>Eine Balkon-Solaranlage oder ein Mikrowechselrichter, der in einen Stromkreis einspeist, wird von den Geräten dort verbraucht, bevor die Energie den Zähler des Stromkreises erreicht. Der Zähler zeigt zu wenig oder sogar negative Werte, und die Untergeräte scheinen mehr zu verbrauchen als ihr Stromkreis. Energy Flow Mapper baut den Brutto-Zähler des Stromkreises, also was seine Geräte wirklich verbrauchen, und behält ihn im Auge.</p>
+            <ul class="feature-list">
+              <li><strong class="lead-in">Der Solar-Block</strong>Jede Solarquelle bekommt einen Block bei den freien Sensoren: <em>Roof solar: Wo speist sie ein?</em> Zieh ihn auf den Stromkreis, in den die Solaranlage einspeist, oder tippe auf dem Handy auf <em>Stromkreis wählen…</em>. Danach sitzt er in der Solar-Farbe unter diesem Stromkreis, im Diagramm, in der Liste, auf der Dashboard-Karte und im gespeicherten Bild. Das Platzieren ändert keine Energie-Einstellungen.</li>
+              <li><strong class="lead-in">Solar speist hier ein…</strong>Eine geführte Einrichtung baut den Brutto-Zähler mit einer Methode, die zum Zähler des Stromkreises passt: EM-Zähler (Bezug − Rückspeisung + Solar), Stecker oder Schalter (Energie − 2 × Rückspeisung + Solar), Netto-Zähler (Zähler + Solar) oder aus der Leistung. Sie schlägt die Methode anhand bekannter Shelly-Geräte und des Verlaufs des Zählers vor und legt gewöhnliche Helfer von Home Assistant an.</li>
+              <li><strong class="lead-in">Sicherheitsnetz</strong>Ein Hinweis beim Brutto-Zähler, wenn eine Stunde deutlich abweicht, wenn er über eine Stunde keinen Wert hatte oder wenn der Helfer der Solaranlage über einen Tag deutlich mehr oder weniger gezählt hat als die Solaranlage.</li>
+            </ul>
+            <p class="small muted">Lege die Solaranlage zuerst als Quelle für den Solar-Ertrag an; fehlt sie, sagt es das Panel. Die Methoden und was bei jedem Hinweis zu tun ist, stehen im README (auf Englisch): <a href="https://github.com/Skylolerr/ha-energy-flow-mapper#solar-in-a-circuit-or-sub-panel">Solar in a circuit or sub panel</a>.</p>
           </div>
         </div>
       </div>
@@ -517,8 +547,12 @@ show_types: true       # Zeichen bei Helfern und externen Statistiken (Standard:
             <div class="answer"><p>Home Assistant 2026.11 kennt einen Hauszähler für das ganze Zuhause. In Energy Flow Mapper ziehst du einen freien Sensor auf <strong>+ Hauszähler</strong> beim Zuhause, oder du tippst auf <strong>+ Hauszähler</strong> und wählst einen aus. Ist eines deiner Geräte schon dein Hauptzähler, ziehst du es auf <strong>+ Hauszähler</strong> oder wählst <strong>⋮</strong> → <strong>Als Hauszähler verwenden</strong>: Seine Untergeräte rücken eine Ebene nach oben, und sein Name bleibt. Das Zuhause zeigt dann, was das Haus verbraucht hat, und <strong>Nicht erfasster Verbrauch</strong> darunter zeigt, was noch kein Gerät abdeckt. Mit Home Assistant 2026.10 berechnet das Zuhause den Verbrauch eines Zeitraums stattdessen aus Netz, Solar und Batterie. Ein Zähler, dessen Daten Stunden hinterherhinken, zum Beispiel aus einem Portal des Energieversorgers, gibt keinen Wert für das Zuhause statt eines irreführenden.</p></div>
           </details>
           <details>
+            <summary><h3>Meine Balkon-Solaranlage speist in einen Stromkreis ein. Wie zähle ich richtig?</h3></summary>
+            <div class="answer"><p>Lege die Solaranlage zuerst als Quelle an (<strong>Solar-Ertrag</strong>). Ihr Block erscheint dann bei den freien Sensoren: Zieh ihn auf den Stromkreis, in den sie einspeist, oder nimm auf dem Handy <strong>Stromkreis wählen…</strong>. <strong>Solar speist hier ein…</strong> baut den Brutto-Zähler des Stromkreises, also was seine Geräte wirklich verbrauchen, mit einer Methode, die zu seinem Zähler passt, etwa <em>Bezug − Rückspeisung + Solar</em> für einen Shelly Pro EM, und setzt ihn im Entwurf an die Stelle des Geräts. Sie legt gewöhnliche Helfer von Home Assistant an, und ein Sicherheitsnetz zeigt einen Hinweis, wenn der Brutto-Zähler nicht stimmt. Einzelheiten (auf Englisch): <a href="https://github.com/Skylolerr/ha-energy-flow-mapper#solar-in-a-circuit-or-sub-panel">Solar in a circuit or sub panel</a>.</p></div>
+          </details>
+          <details>
             <summary><h3>Warum zeigt eine Quelle keine Leistung?</h3></summary>
-            <div class="answer"><p>Die Leistung jetzt kommt vom Leistungssensor, den die Energie-Einstellungen von Home Assistant für diese Quelle haben. Hat eine Netz-, Solar- oder Batteriequelle dort keinen, zeigt sie jetzt keinen Wert; das ist kein Fehler. Trag den Leistungssensor in den Energie-Einstellungen von Home Assistant ein, dann erscheint der Wert. <strong>Heute</strong>, <strong>7 Tage</strong> und <strong>30 Tage</strong> zeigen die Energie trotzdem.</p></div>
+            <div class="answer"><p>Die Leistung jetzt kommt vom Leistungssensor, den die Energie-Einstellungen von Home Assistant für diese Quelle haben. Hat eine Netz-, Solar- oder Batteriequelle dort keinen, zeigt sie jetzt keinen Wert; das ist kein Fehler. Trag den Leistungssensor in den Energie-Einstellungen von Home Assistant ein oder setze ihn im Panel (Quelle antippen → Leistungssensor …), dann erscheint der Wert. <strong>Heute</strong>, <strong>7 Tage</strong> und <strong>30 Tage</strong> zeigen die Energie trotzdem.</p></div>
           </details>
           <details>
             <summary><h3>Funktioniert Energy Flow Mapper auf dem Handy?</h3></summary>
@@ -538,7 +572,7 @@ show_types: true       # Zeichen bei Helfern und externen Statistiken (Standard:
           </details>
           <details>
             <summary><h3>Wie fasse ich mehrere Zähler zu einem Summen-Zähler zusammen?</h3></summary>
-            <div class="answer"><p>Wähle im Menü <strong>⋮</strong> einer Gruppe <strong>Summen-Zähler erstellen</strong>, oder wähle im Menü <strong>⋮</strong> eines Geräts die Sensoren frei. Energy Flow Mapper legt einen gewöhnlichen Summen-Helfer von Home Assistant an, der nicht-numerische Werte nicht ignoriert: Ist ein Mitglied kurz nicht verfügbar, ist die Summe nicht verfügbar, statt einzubrechen. Hat jedes Gerät in der Summe einen Leistungs- oder Durchflusssensor, entsteht auch eine Leistungs- oder Durchflusssumme. Das hilft auch bei einer Unterverteilung mit eigener Solaranlage: Zählt ihr Zähler in beide Richtungen, ist der Bruttozähler Unterverteilung plus Solar; zählt er nur, was sie bezieht (wie viele Shelly-Zähler), ist der Bruttowert Bezug minus Rücklieferung plus Solar, und dafür braucht es einen Template-Helfer.</p></div>
+            <div class="answer"><p>Wähle im Menü <strong>⋮</strong> einer Gruppe <strong>Summen-Zähler erstellen</strong>, oder wähle im Menü <strong>⋮</strong> eines Geräts die Sensoren frei. Energy Flow Mapper legt einen gewöhnlichen Summen-Helfer von Home Assistant an, der nicht-numerische Werte nicht ignoriert: Ist ein Mitglied kurz nicht verfügbar, ist die Summe nicht verfügbar, statt einzubrechen. Hat jedes Gerät in der Summe einen Leistungs- oder Durchflusssensor, entsteht auch eine Leistungs- oder Durchflusssumme. Für einen Stromkreis oder eine Unterverteilung mit eigener Solaranlage nimmst du stattdessen «Solar speist hier ein…»: Eine Summe mit einer Solaranlage wird nicht erstellt.</p></div>
           </details>
           <details>
             <summary><h3>Ist Energy Flow Mapper einfach noch eine Energie-Karte?</h3></summary>
@@ -570,7 +604,7 @@ show_types: true       # Zeichen bei Helfern und externen Statistiken (Standard:
           </details>
           <details>
             <summary><h3>Der Marketplace oder HACS findet Energy Flow Mapper nicht. Was kann ich tun?</h3></summary>
-            <div class="answer"><p>Energy Flow Mapper ist im Standardkatalog. Ab Home Assistant 2026.11 öffnest du Einstellungen → <strong>Marketplace</strong> und suchst danach; mit 2026.10 suchst du in <strong>HACS</strong>. Direkt nach einer Veröffentlichung kann es ein paar Stunden dauern, bis es erscheint; der Knopf <a href="#install">Im Marketplace öffnen</a> auf dieser Seite funktioniert auch. Erscheint es dann immer noch nicht, füge das Repository von Hand hinzu: im Marketplace mit <strong>Über Link hinzufügen</strong> (dafür braucht es eine Anmeldung bei GitHub), in HACS über das Menü <strong>⋮</strong> und <strong>Benutzerdefinierte Repositories</strong> mit dem Typ <strong>Integration</strong>. Gib <code>https://github.com/Skylolerr/ha-energy-flow-mapper</code> ein und installiere es; mit HACS startest du Home Assistant danach neu.</p></div>
+            <div class="answer"><p>Energy Flow Mapper ist im Standardkatalog. Ab Home Assistant 2026.11 öffnest du Einstellungen → <strong>Marketplace</strong> und suchst danach (Kategorie <em>Energy → Meters &amp; monitoring</em>); mit 2026.10 suchst du in <strong>HACS</strong>. Direkt nach einer Veröffentlichung kann es ein paar Stunden dauern, bis es erscheint; der Knopf <a href="#install">Im Marketplace öffnen</a> auf dieser Seite funktioniert auch. Erscheint es dann immer noch nicht, füge das Repository von Hand hinzu: im Marketplace mit <strong>Über Link hinzufügen</strong> (dafür braucht es eine Anmeldung bei GitHub), in HACS über das Menü <strong>⋮</strong> und <strong>Benutzerdefinierte Repositories</strong> mit dem Typ <strong>Integration</strong>. Gib <code>https://github.com/Skylolerr/ha-energy-flow-mapper</code> ein und installiere es; mit HACS startest du Home Assistant danach neu.</p></div>
           </details>
           <details>
             <summary><h3>Die Karte meldet «<span lang="en">Custom element doesn't exist</span>». Was ist falsch?</h3></summary>
