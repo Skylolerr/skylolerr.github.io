@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Energy Flow Mapper – Energie-Dashboard visuell bearbeiten</title>
-  <meta name="description" content="Das Energie-Dashboard von Home Assistant visuell bearbeiten: Geräte per Drag and drop, Gruppen, Summen-Zähler, Sicherungen. Gratis im Marketplace und in HACS.">
+  <meta name="description" content="Energie-Dashboard von Home Assistant visuell bearbeiten: Geräte, Gruppen, Summen-Zähler, Balkonkraftwerk im Stromkreis. Gratis im Marketplace und in HACS.">
   <link rel="canonical" href="https://skylolerr.com/de/energy-flow-mapper/">
   <link rel="alternate" hreflang="en" href="https://skylolerr.com/energy-flow-mapper/">
   <link rel="alternate" hreflang="de" href="https://skylolerr.com/de/energy-flow-mapper/">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Skylolerr">
   <meta property="og:title" content="Energy Flow Mapper – ein visueller Editor für das Energie-Dashboard von Home Assistant">
-  <meta property="og:description" content="Netz, Solar, Batterie, Wasser- und Gaszähler, Geräte und Gruppen per Drag and drop zuordnen, mit Werten bei jeder Quelle. Sicherung vor jedem Speichern, eine Dashboard-Karte für alle. Gratis im Marketplace und in HACS.">
+  <meta property="og:description" content="Netz, Solar, Batterie, Wasser- und Gaszähler, Geräte und Gruppen per Drag and drop zuordnen und ein Balkonkraftwerk im Stromkreis richtig zählen. Sicherung vor jedem Speichern, eine Dashboard-Karte für alle. Gratis im Marketplace und in HACS.">
   <meta property="og:url" content="https://skylolerr.com/de/energy-flow-mapper/">
   <meta property="og:image" content="https://skylolerr.com/assets/img/og-energy-flow-mapper.png">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://skylolerr.com/de/energy-flow-mapper/#app",
         "name": "Energy Flow Mapper",
-        "description": "Ein visueller Drag-and-drop-Editor für das Energie-Dashboard von Home Assistant. Er zeigt Quellen, Zuhause, Geräte und Untergeräte als Diagramm, für Strom, Wasser und Gas, und schreibt Änderungen in die Energie-Einstellungen von Home Assistant, mit einer Sicherung vor jedem Speichern.",
+        "description": "Ein visueller Drag-and-drop-Editor für das Energie-Dashboard von Home Assistant. Er zeigt Quellen, Zuhause, Geräte und Untergeräte als Diagramm, für Strom, Wasser und Gas, und schreibt Änderungen in die Energie-Einstellungen von Home Assistant, mit einer Sicherung vor jedem Speichern. Für ein Balkonkraftwerk oder einen Mikrowechselrichter, der in einen Stromkreis einspeist, baut er geführt einen Brutto-Zähler.",
         "url": "https://skylolerr.com/de/energy-flow-mapper/",
         "inLanguage": "de",
         "image": "https://skylolerr.com/assets/img/og-energy-flow-mapper.png",
@@ -108,8 +108,8 @@
           },
           {
             "@type": "Question",
-            "name": "Meine Balkon-Solaranlage speist in einen Stromkreis ein. Wie zähle ich richtig?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Lege die Solaranlage zuerst als Quelle an (Solar-Ertrag). Ihr Block erscheint dann bei den freien Sensoren: Zieh ihn auf den Stromkreis, in den sie einspeist, oder nimm auf dem Handy «Stromkreis wählen…». «Solar speist hier ein…» baut den Brutto-Zähler des Stromkreises, also was seine Geräte wirklich verbrauchen, mit einer Methode, die zu seinem Zähler passt, etwa Bezug − Rückspeisung + Solar für einen Shelly Pro EM, und setzt ihn im Entwurf an die Stelle des Geräts. Sie legt gewöhnliche Helfer von Home Assistant an, und ein Sicherheitsnetz zeigt einen Hinweis, wenn der Brutto-Zähler nicht stimmt." }
+            "name": "Mein Balkonkraftwerk speist in einen Stromkreis ein. Wie zähle ich richtig?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Lege das Balkonkraftwerk zuerst als Quelle an (Solar-Ertrag). Sein Block erscheint dann bei den freien Sensoren: Zieh ihn auf den Stromkreis, in den es einspeist, oder nimm auf dem Handy «Stromkreis wählen…». «Solar speist hier ein…» baut den Brutto-Zähler des Stromkreises, also was seine Geräte wirklich verbrauchen, mit einer Methode, die zu seinem Zähler passt, etwa Bezug − Rückspeisung + Solar für einen Shelly Pro EM, und setzt ihn im Entwurf an die Stelle des Geräts. Sie legt gewöhnliche Helfer von Home Assistant an, und ein Sicherheitsnetz zeigt einen Hinweis, wenn der Brutto-Zähler nicht stimmt." }
           },
           {
             "@type": "Question",
@@ -381,7 +381,7 @@
         <div class="split split-5-7">
           <h2 id="solar-title">Solaranlage in einem Stromkreis oder einer Unterverteilung</h2>
           <div>
-            <p>Eine Balkon-Solaranlage oder ein Mikrowechselrichter, der in einen Stromkreis einspeist, wird von den Geräten dort verbraucht, bevor die Energie den Zähler des Stromkreises erreicht. Der Zähler zeigt zu wenig oder sogar negative Werte, und die Untergeräte scheinen mehr zu verbrauchen als ihr Stromkreis. Energy Flow Mapper baut den Brutto-Zähler des Stromkreises, also was seine Geräte wirklich verbrauchen, und behält ihn im Auge.</p>
+            <p>Ein Balkonkraftwerk oder ein anderer Mikrowechselrichter, der in einen Stromkreis einspeist, wird von den Geräten dort verbraucht, bevor die Energie den Zähler des Stromkreises erreicht. Der Zähler zeigt zu wenig oder sogar negative Werte, und die Untergeräte scheinen mehr zu verbrauchen als ihr Stromkreis. Energy Flow Mapper baut den Brutto-Zähler des Stromkreises, also was seine Geräte wirklich verbrauchen, und behält ihn im Auge.</p>
             <ul class="feature-list">
               <li><strong class="lead-in">Der Solar-Block</strong>Jede Solarquelle bekommt einen Block bei den freien Sensoren: <em>Roof solar: Wo speist sie ein?</em> Zieh ihn auf den Stromkreis, in den die Solaranlage einspeist, oder tippe auf dem Handy auf <em>Stromkreis wählen…</em>. Danach sitzt er in der Solar-Farbe unter diesem Stromkreis, im Diagramm, in der Liste, auf der Dashboard-Karte und im gespeicherten Bild. Das Platzieren ändert keine Energie-Einstellungen.</li>
               <li><strong class="lead-in">Solar speist hier ein…</strong>Eine geführte Einrichtung baut den Brutto-Zähler mit einer Methode, die zum Zähler des Stromkreises passt: EM-Zähler (Bezug − Rückspeisung + Solar), Stecker oder Schalter (Energie − 2 × Rückspeisung + Solar), Netto-Zähler (Zähler + Solar) oder aus der Leistung. Sie schlägt die Methode anhand bekannter Shelly-Geräte und des Verlaufs des Zählers vor und legt gewöhnliche Helfer von Home Assistant an.</li>
@@ -577,8 +577,8 @@ show_types: true       # Zeichen bei Helfern und externen Statistiken (Standard:
             <div class="answer"><p>Home Assistant 2026.11 kennt einen Hauszähler für das ganze Zuhause. In Energy Flow Mapper ziehst du einen freien Sensor auf <strong>+ Hauszähler</strong> beim Zuhause, oder du tippst auf <strong>+ Hauszähler</strong> und wählst einen aus. Ist eines deiner Geräte schon dein Hauptzähler, ziehst du es auf <strong>+ Hauszähler</strong> oder wählst <strong>⋮</strong> → <strong>Als Hauszähler verwenden</strong>: Seine Untergeräte rücken eine Ebene nach oben, und sein Name bleibt. Das Zuhause zeigt dann, was das Haus verbraucht hat, und <strong>Nicht erfasster Verbrauch</strong> darunter zeigt, was noch kein Gerät abdeckt. Mit Home Assistant 2026.10 berechnet das Zuhause den Verbrauch eines Zeitraums stattdessen aus Netz, Solar und Batterie. Ein Zähler, dessen Daten Stunden hinterherhinken, zum Beispiel aus einem Portal des Energieversorgers, gibt keinen Wert für das Zuhause statt eines irreführenden.</p></div>
           </details>
           <details>
-            <summary><h3>Meine Balkon-Solaranlage speist in einen Stromkreis ein. Wie zähle ich richtig?</h3></summary>
-            <div class="answer"><p>Lege die Solaranlage zuerst als Quelle an (<strong>Solar-Ertrag</strong>). Ihr Block erscheint dann bei den freien Sensoren: Zieh ihn auf den Stromkreis, in den sie einspeist, oder nimm auf dem Handy <strong>Stromkreis wählen…</strong>. <strong>Solar speist hier ein…</strong> baut den Brutto-Zähler des Stromkreises, also was seine Geräte wirklich verbrauchen, mit einer Methode, die zu seinem Zähler passt, etwa <em>Bezug − Rückspeisung + Solar</em> für einen Shelly Pro EM, und setzt ihn im Entwurf an die Stelle des Geräts. Sie legt gewöhnliche Helfer von Home Assistant an, und ein Sicherheitsnetz zeigt einen Hinweis, wenn der Brutto-Zähler nicht stimmt. Einzelheiten (auf Englisch): <a href="https://github.com/Skylolerr/ha-energy-flow-mapper#solar-in-a-circuit-or-sub-panel">Solar in a circuit or sub panel</a>.</p></div>
+            <summary><h3>Mein Balkonkraftwerk speist in einen Stromkreis ein. Wie zähle ich richtig?</h3></summary>
+            <div class="answer"><p>Lege das Balkonkraftwerk zuerst als Quelle an (<strong>Solar-Ertrag</strong>). Sein Block erscheint dann bei den freien Sensoren: Zieh ihn auf den Stromkreis, in den es einspeist, oder nimm auf dem Handy <strong>Stromkreis wählen…</strong>. <strong>Solar speist hier ein…</strong> baut den Brutto-Zähler des Stromkreises, also was seine Geräte wirklich verbrauchen, mit einer Methode, die zu seinem Zähler passt, etwa <em>Bezug − Rückspeisung + Solar</em> für einen Shelly Pro EM, und setzt ihn im Entwurf an die Stelle des Geräts. Sie legt gewöhnliche Helfer von Home Assistant an, und ein Sicherheitsnetz zeigt einen Hinweis, wenn der Brutto-Zähler nicht stimmt. Einzelheiten (auf Englisch): <a href="https://github.com/Skylolerr/ha-energy-flow-mapper#solar-in-a-circuit-or-sub-panel">Solar in a circuit or sub panel</a>.</p></div>
           </details>
           <details>
             <summary><h3>Warum zeigt eine Quelle keine Leistung?</h3></summary>

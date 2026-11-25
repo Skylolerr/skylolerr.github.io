@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Energy Flow Mapper – Home Assistant energy dashboard editor</title>
-  <meta name="description" content="Edit Home Assistant's energy dashboard visually: drag and drop devices, fold them into groups, create sum meters, with backups. Free in Marketplace and HACS.">
+  <meta name="description" content="Edit Home Assistant's energy dashboard visually: devices, groups, sum meters, and a balcony solar counted right in its circuit. Free in Marketplace and HACS.">
   <link rel="canonical" href="https://skylolerr.com/energy-flow-mapper/">
   <link rel="alternate" hreflang="en" href="https://skylolerr.com/energy-flow-mapper/">
   <link rel="alternate" hreflang="de" href="https://skylolerr.com/de/energy-flow-mapper/">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Skylolerr">
   <meta property="og:title" content="Energy Flow Mapper – a visual editor for the Home Assistant energy dashboard">
-  <meta property="og:description" content="Map grid, solar, battery, water and gas meters, devices and groups by drag and drop, with values on every source. Backups before every save, a dashboard card for everyone. Free in the Marketplace and HACS.">
+  <meta property="og:description" content="Map grid, solar, battery, water and gas meters, devices and groups by drag and drop, and count a balcony solar in its circuit right. Backups before every save, a dashboard card for everyone. Free in the Marketplace and HACS.">
   <meta property="og:url" content="https://skylolerr.com/energy-flow-mapper/">
   <meta property="og:image" content="https://skylolerr.com/assets/img/og-energy-flow-mapper.png">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://skylolerr.com/energy-flow-mapper/#app",
         "name": "Energy Flow Mapper",
-        "description": "A visual drag-and-drop editor for the Home Assistant energy dashboard. It shows sources, Home, devices and child devices as a diagram, for electricity, water and gas, and writes changes to Home Assistant's energy settings with a backup before every save.",
+        "description": "A visual drag-and-drop editor for the Home Assistant energy dashboard. It shows sources, Home, devices and child devices as a diagram, for electricity, water and gas, and writes changes to Home Assistant's energy settings with a backup before every save. A balcony solar or micro inverter that feeds into a circuit gets a guided gross meter for that circuit.",
         "url": "https://skylolerr.com/energy-flow-mapper/",
         "image": "https://skylolerr.com/assets/img/og-energy-flow-mapper.png",
         "screenshot": "https://skylolerr.com/assets/img/efm/groups-light.webp",
@@ -380,7 +380,7 @@
         <div class="split split-5-7">
           <h2 id="solar-title">Solar in a circuit or sub panel</h2>
           <div>
-            <p>A balcony solar or a micro inverter that feeds into a circuit is used by the devices there before it reaches the circuit's meter. The meter shows too little or even goes negative, and the child devices seem to use more than their circuit. Energy Flow Mapper builds the circuit's gross meter, what its devices really use, and keeps an eye on it.</p>
+            <p>A balcony solar (plug-in solar) or a micro inverter that feeds into a circuit is used by the devices there before it reaches the circuit's meter. The meter shows too little or even goes negative, and the child devices seem to use more than their circuit. Energy Flow Mapper builds the circuit's gross meter, what its devices really use, and keeps an eye on it.</p>
             <ul class="feature-list">
               <li><strong class="lead-in">The solar block</strong>Each solar source gets a block in the free sensors: <em>Roof solar: where does it feed in?</em> Drag it onto the circuit the solar feeds into, or tap <em>Choose circuit…</em> on a phone. It then sits in the solar colour below that circuit, in the diagram, the list, the dashboard card and the saved image. Placing changes no energy settings.</li>
               <li><strong class="lead-in">Solar feeds in here…</strong>A guided setup builds the gross meter with a method that fits the circuit's meter: EM meter (drawn − returned + solar), plug or switch (energy − 2 × returned + solar), net meter (meter + solar) or from power. It suggests the method from known Shelly devices and the meter's history, and it creates ordinary Home Assistant helpers.</li>
