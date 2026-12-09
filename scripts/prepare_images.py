@@ -39,7 +39,7 @@ DC_CARD_ONE = (26, 26, 523, 543)  # the push-ups card
 STILLS = (
     ("efm", "periods", (62, 68, 74)),  # 30 days selected
     ("efm", "drag", (31,)),  # the coffee machine on its way to Office, targets lit
-    ("efm", "tabs", (18, 24, 29)),  # the water tab
+    ("efm", "tabs", (34, 40, 46)),  # the gas tab with its gas devices
     ("efm", "groups", (138, 144, 150)),  # both groups collapsed, Basement with its sum
     ("efm", "solar-drag", (54,)),  # Balcony solar placed below Garage
     ("dc", "buttons", (25, 27, 32)),  # +5 reached today's goal, with Undo in the message
@@ -181,6 +181,7 @@ def main() -> None:
     parser.add_argument("--efm-sources", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-092")
     parser.add_argument("--efm-0100", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0100")
     parser.add_argument("--efm-0110", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0110")
+    parser.add_argument("--efm-0120", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0120")
     parser.add_argument("--derived", action="store_true", help="only rebuild the crops and stills")
     args = parser.parse_args()
     if args.derived:
@@ -200,7 +201,7 @@ def main() -> None:
     ):
         webp(src, IMG / "efm" / f"{name}.webp", 1600)
         webp(src, IMG / "efm" / f"{name}-800.webp", 800)
-    for name in ("period", "save", "backups", "water-dark", "sum-meter", "gas"):
+    for name in ("period", "save", "backups", "water-dark", "sum-meter"):
         webp(efm / f"{name}.png", IMG / "efm" / f"{name}.webp", 1200)
     webp(efm / "vertical-light.png", IMG / "efm" / "vertical.webp", 1200)
     for name in ("phone-light", "phone-dark"):
@@ -217,8 +218,13 @@ def main() -> None:
     for name in ("solar-free-dark", "solar-dialog-dark", "hint-dark"):
         webp(args.efm_0110 / f"{name}.png", IMG / "efm" / f"{name.removesuffix('-dark')}.webp", 1200)
     animated_webp(args.efm_0110 / "solar-drag.gif", IMG / "efm" / "solar-drag.webp")
-    for name in ("periods", "drag", "tabs"):
+    for name in ("periods", "drag"):
         animated_webp(efm / f"{name}.gif", IMG / "efm" / f"{name}.webp")
+    animated_webp(args.efm_0120 / "tabs.gif", IMG / "efm" / "tabs.webp")  # 0.12.0: with the gas devices
+    for theme in ("light", "dark"):
+        webp(args.efm_0120 / f"gas-devices-{theme}.png", IMG / "efm" / f"gas-devices-{theme}.webp", 1200)
+        webp(args.efm_0120 / f"battery-directions-crop-{theme}.png", IMG / "efm" / f"battery-directions-{theme}.webp", 1200)
+    webp(args.efm_0120 / "solar-home-dark.png", IMG / "efm" / "solar-home.webp", 1200)
     animated_webp(efm / "groups.gif", IMG / "efm" / "groups.webp")  # full size: scaling blurs the text and makes the file bigger
 
     # Daily Challenge
