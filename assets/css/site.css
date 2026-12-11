@@ -948,6 +948,44 @@ figcaption b {
   margin-top: 24px;
 }
 
+/* Energy Flow Mapper: the colors of the card, below the YAML example */
+.card-colors {
+  margin-top: 56px;
+  align-items: start;
+}
+
+.card-colors h3 {
+  margin-top: 0;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+
+/* A paused animation with a light and a dark still shows the one of the colour scheme */
+.anim:has(input:checked) .anim-still.on-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .anim:has(input:checked) .anim-still.on-light {
+    display: none;
+  }
+
+  .anim:has(input:checked) .anim-still.on-dark {
+    display: block;
+  }
+}
+
+@media (max-width: 719px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   .stack img {
     filter: brightness(0.86);

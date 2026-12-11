@@ -42,6 +42,8 @@ STILLS = (
     ("efm", "tabs", (34, 40, 46)),  # the gas tab with its gas devices
     ("efm", "groups", (138, 144, 150)),  # both groups collapsed, Basement with its sum
     ("efm", "solar-drag", (54,)),  # Balcony solar placed below Garage
+    ("efm", "card-colors-editor-light", (171,)),  # all colors picked
+    ("efm", "card-colors-editor-dark", (171,)),
     ("dc", "buttons", (25, 27, 32)),  # +5 reached today's goal, with Undo in the message
     ("dc", "input", (26,)),  # the input with 32 typed
     ("dc", "catch-up", (38, 42, 46)),  # Deficit made up
@@ -182,6 +184,7 @@ def main() -> None:
     parser.add_argument("--efm-0100", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0100")
     parser.add_argument("--efm-0110", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0110")
     parser.add_argument("--efm-0120", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0120")
+    parser.add_argument("--efm-0130", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0130")
     parser.add_argument("--derived", action="store_true", help="only rebuild the crops and stills")
     args = parser.parse_args()
     if args.derived:
@@ -225,6 +228,10 @@ def main() -> None:
         webp(args.efm_0120 / f"gas-devices-{theme}.png", IMG / "efm" / f"gas-devices-{theme}.webp", 1200)
         webp(args.efm_0120 / f"battery-directions-crop-{theme}.png", IMG / "efm" / f"battery-directions-{theme}.webp", 1200)
     webp(args.efm_0120 / "solar-home-dark.png", IMG / "efm" / "solar-home.webp", 1200)
+    for theme in ("light", "dark"):
+        for name in ("card-default", "card-colors"):
+            webp(args.efm_0130 / f"{name}-{theme}.png", IMG / "efm" / f"{name}-{theme}.webp", 1200)
+        animated_webp(args.efm_0130 / f"card-colors-editor-{theme}.gif", IMG / "efm" / f"card-colors-editor-{theme}.webp")
     animated_webp(efm / "groups.gif", IMG / "efm" / "groups.webp")  # full size: scaling blurs the text and makes the file bigger
 
     # Daily Challenge
