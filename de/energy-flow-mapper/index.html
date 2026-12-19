@@ -74,7 +74,8 @@
           "Leistungssensoren von Geräten und Quellen setzen",
           "Den Zähler eines Geräts in einem Schritt ersetzen",
           "Hinweise an Blöcken, mit Lösung und Ausblenden",
-          "Dashboard-Karte in deinen eigenen Farben"
+          "Dashboard-Karte in deinen eigenen Farben",
+          "Die Sankey-Karte von Home Assistant zeigt denselben Baum"
         ],
         "license": "https://opensource.org/license/mit",
         "isAccessibleForFree": true,
@@ -147,7 +148,12 @@
           {
             "@type": "Question",
             "name": "Ist Energy Flow Mapper einfach noch eine Energie-Karte?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Nein. Energie-Karten und Sankey-Diagramme zeigen das Energie-Dashboard an; Energy Flow Mapper bearbeitet es. Er ändert die Energie-Einstellungen von Home Assistant selbst, die dann das Energie-Dashboard und jede Energie-Karte verwenden. Dazu kommt eine eigene Dashboard-Karte, die nur anzeigt." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Nein. Energie-Karten und Sankey-Diagramme zeigen das Energie-Dashboard an; Energy Flow Mapper bearbeitet es. Er ändert die Energie-Einstellungen von Home Assistant selbst, die dann das Energie-Dashboard und jede Energie-Karte verwenden. Die Sankey-Karte von Home Assistant zeichnet dann den Baum, den du angeordnet hast. Dazu kommt eine eigene Dashboard-Karte, die nur anzeigt." }
+          },
+          {
+            "@type": "Question",
+            "name": "Funktioniert Energy Flow Mapper mit der Sankey-Karte?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ja, mit der Sankey-Karte von Home Assistant im Energie-Dashboard, ohne weitere Einrichtung. Sie liest die vorgelagerten Geräte («enthalten in») aus den Energie-Einstellungen, die Energy Flow Mapper bearbeitet. So fliesst jedes Gerät aus dem, in dem es enthalten ist, mit dem nicht erfassten Rest jedes Stromkreises. Die Geräte-Diagramme nutzen denselben Baum, also wird nichts doppelt gezählt." }
           },
           {
             "@type": "Question",
@@ -373,6 +379,7 @@
           <div>
             <h3 class="feature-head head-export">Überall</h3>
             <ul class="feature-list">
+              <li><strong class="lead-in">Sankey-Karte von Home Assistant</strong>Weil Energy Flow Mapper die Einstellungen von Home Assistant selbst bearbeitet, zeichnet die Sankey-Karte des Energie-Dashboards denselben Baum: Jedes Gerät fliesst aus dem, in dem es enthalten ist, mit dem nicht erfassten Rest jedes Stromkreises, und die Geräte-Diagramme zählen nichts doppelt.</li>
               <li><strong class="lead-in">Dashboard-Karte</strong>Derselbe Baum mit dem Verbrauch des Zuhauses, Gruppen und den Prüfungen von Home Assistant, nur zum Anzeigen, auf jedem Dashboard, für alle und in deinen Farben.</li>
               <li><strong class="lead-in">Als Bild speichern</strong>Das ganze Diagramm als PNG; <em>Namen ausblenden</em> macht aus den Geräten Gerät 1, 2, …. Entsteht in deinem Browser, wird nirgends hingeschickt.</li>
               <li><strong class="lead-in">Tabs Wasser und Gas</strong>Wasser in Litern und m³, mit US-Einheiten Gallonen; ab Home Assistant 2026.12 auch Gasgeräte, angeordnet wie Wasser, mit Zählern in m³, ft³ oder kWh.</li>
@@ -668,7 +675,11 @@ source_colors:         # optional: die Quellen der Karte
           </details>
           <details>
             <summary><h3>Ist Energy Flow Mapper einfach noch eine Energie-Karte?</h3></summary>
-            <div class="answer"><p>Nein. Energie-Karten und Sankey-Diagramme <em>zeigen</em> das Energie-Dashboard an; Energy Flow Mapper <em>bearbeitet</em> es. Er ändert die Energie-Einstellungen von Home Assistant selbst, die dann das Energie-Dashboard und jede Energie-Karte verwenden. Dazu kommt eine eigene <a href="#card-title">Dashboard-Karte</a>, die nur anzeigt.</p></div>
+            <div class="answer"><p>Nein. Energie-Karten und Sankey-Diagramme <em>zeigen</em> das Energie-Dashboard an; Energy Flow Mapper <em>bearbeitet</em> es. Er ändert die Energie-Einstellungen von Home Assistant selbst, die dann das Energie-Dashboard und jede Energie-Karte verwenden. Die Sankey-Karte von Home Assistant zeichnet dann den Baum, den du angeordnet hast. Dazu kommt eine eigene <a href="#card-title">Dashboard-Karte</a>, die nur anzeigt.</p></div>
+          </details>
+          <details>
+            <summary><h3>Funktioniert Energy Flow Mapper mit der Sankey-Karte?</h3></summary>
+            <div class="answer"><p>Ja, mit der Sankey-Karte von Home Assistant im Energie-Dashboard, ohne weitere Einrichtung. Sie liest die vorgelagerten Geräte (<em>enthalten in</em>) aus den Energie-Einstellungen, die Energy Flow Mapper bearbeitet. So fliesst jedes Gerät aus dem, in dem es enthalten ist, mit dem nicht erfassten Rest jedes Stromkreises. Die Geräte-Diagramme nutzen denselben Baum, also wird nichts doppelt gezählt.</p></div>
           </details>
           <details>
             <summary><h3>Was bedeutet «ohne …» beim nicht erfassten Verbrauch?</h3></summary>

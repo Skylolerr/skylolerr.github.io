@@ -73,7 +73,8 @@
           "Set the power sensors of devices and sources",
           "Replace a device's meter in one step",
           "Hints at blocks, with a fix and Dismiss",
-          "Dashboard card in your own colors"
+          "Dashboard card in your own colors",
+          "Home Assistant's own Sankey card shows the same tree"
         ],
         "license": "https://opensource.org/license/mit",
         "isAccessibleForFree": true,
@@ -146,7 +147,12 @@
           {
             "@type": "Question",
             "name": "Is Energy Flow Mapper just another energy card?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Energy cards and Sankey charts show the energy dashboard; Energy Flow Mapper edits it. It changes Home Assistant's own energy settings, which the energy dashboard and every energy card then use. It also comes with a read-only dashboard card of its own." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Energy cards and Sankey charts show the energy dashboard; Energy Flow Mapper edits it. It changes Home Assistant's own energy settings, which the energy dashboard and every energy card then use. Home Assistant's own Sankey card then draws the tree you arranged. It also comes with a read-only dashboard card of its own." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Energy Flow Mapper work with the Sankey card?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, with Home Assistant's own Sankey card on the energy dashboard, without any extra setup. It reads the upstream devices (included in) from the energy settings that Energy Flow Mapper edits, so each device flows out of the one it is included in, with the untracked rest of each circuit. The device graphs use the same tree, so nothing is counted twice." }
           },
           {
             "@type": "Question",
@@ -372,6 +378,7 @@
           <div>
             <h3 class="feature-head head-export">Everywhere</h3>
             <ul class="feature-list">
+              <li><strong class="lead-in">Home Assistant's Sankey card</strong>Because Energy Flow Mapper edits Home Assistant's own settings, the energy dashboard's Sankey card draws the same tree: each device flows out of the one it is included in, with the untracked rest of each circuit, and the device graphs count nothing twice.</li>
               <li><strong class="lead-in">Dashboard card</strong>The same tree with home consumption, groups and Home Assistant's checks, read-only, on any dashboard, for every user and in your colors.</li>
               <li><strong class="lead-in">Save as image</strong>The whole diagram as a PNG; <em>Hide names</em> turns devices into Device 1, 2, …. Made in your browser, sent nowhere.</li>
               <li><strong class="lead-in">Water and gas tabs</strong>Water in litres and m³, or gallons with US units; from Home Assistant 2026.12 gas devices too, arranged like water, with meters in m³, ft³ or kWh.</li>
@@ -667,7 +674,11 @@ source_colors:         # optional: the sources of the card
           </details>
           <details>
             <summary><h3>Is Energy Flow Mapper just another energy card?</h3></summary>
-            <div class="answer"><p>No. Energy cards and Sankey charts <em>show</em> the energy dashboard; Energy Flow Mapper <em>edits</em> it. It changes Home Assistant's own energy settings, which the energy dashboard and every energy card then use. It also comes with a read-only <a href="#card-title">dashboard card</a> of its own.</p></div>
+            <div class="answer"><p>No. Energy cards and Sankey charts <em>show</em> the energy dashboard; Energy Flow Mapper <em>edits</em> it. It changes Home Assistant's own energy settings, which the energy dashboard and every energy card then use. Home Assistant's own Sankey card then draws the tree you arranged. It also comes with a read-only <a href="#card-title">dashboard card</a> of its own.</p></div>
+          </details>
+          <details>
+            <summary><h3>Does Energy Flow Mapper work with the Sankey card?</h3></summary>
+            <div class="answer"><p>Yes, with Home Assistant's own Sankey card on the energy dashboard, without any extra setup. It reads the upstream devices (<em>included in</em>) from the energy settings that Energy Flow Mapper edits, so each device flows out of the one it is included in, with the untracked rest of each circuit. The device graphs use the same tree, so nothing is counted twice.</p></div>
           </details>
           <details>
             <summary><h3>What does “without …” at untracked consumption mean?</h3></summary>
