@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily Challenge – daily goals and streaks for Home Assistant</title>
-  <meta name="description" content="Daily goals in Home Assistant: push-ups, reading, water. Streaks, a calendar, a family leaderboard, counting from sensors. Free in the Marketplace and HACS.">
+  <meta name="description" content="Daily goals in Home Assistant: push-ups, reading, water. Streaks, a calendar, a family leaderboard, counting from sensors. Free in the Marketplace.">
   <link rel="canonical" href="https://skylolerr.com/daily-challenge/">
   <link rel="alternate" hreflang="en" href="https://skylolerr.com/daily-challenge/">
   <link rel="alternate" hreflang="de" href="https://skylolerr.com/de/daily-challenge/">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Skylolerr">
   <meta property="og:title" content="Daily Challenge – daily goals and streaks for Home Assistant">
-  <meta property="og:description" content="Quantity-based daily challenges for Home Assistant with streaks, a calendar of your days, milestones, a family leaderboard, automatic counting from sensors and its own cards. Free in the Marketplace and HACS.">
+  <meta property="og:description" content="Quantity-based daily challenges for Home Assistant with streaks, a calendar of your days, milestones, a family leaderboard, automatic counting from sensors and its own cards. Free in the Home Assistant Marketplace.">
   <meta property="og:url" content="https://skylolerr.com/daily-challenge/">
   <meta property="og:image" content="https://skylolerr.com/assets/img/og-daily-challenge.png">
   <meta property="og:image:width" content="1200">
@@ -41,8 +41,8 @@
         "screenshot": "https://skylolerr.com/assets/img/dc/hero-light.webp",
         "applicationCategory": "HomeApplication",
         "applicationSubCategory": "Home Assistant custom integration",
-        "operatingSystem": "Home Assistant 2026.10.0 or newer",
-        "softwareRequirements": "Home Assistant 2026.10.0 or newer; the Marketplace (2026.11 or newer) or HACS",
+        "operatingSystem": "Home Assistant 2026.12.0 or newer",
+        "softwareRequirements": "Home Assistant 2026.12.0 or newer, with its built-in Marketplace",
         "featureList": [
           "Daily target with its own unit and quick buttons",
           "Current and best streak with a choice of streak rule",
@@ -147,13 +147,13 @@
           },
           {
             "@type": "Question",
-            "name": "The Marketplace or HACS does not find Daily Challenge. What can I do?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Daily Challenge is in the default catalog. On Home Assistant 2026.11 or newer, open Settings → Marketplace and search for it; on 2026.10, search in HACS. Right after a release it can take a few hours to show up; the Open in Marketplace button on this page also works. If it still does not appear, add the repository by hand: in the Marketplace choose Add from link (this needs a GitHub sign-in), in HACS open the ⋮ menu and choose Custom repositories with the type Integration. Enter https://github.com/Skylolerr/ha-daily-challenge, then install it; with HACS, restart Home Assistant afterwards." }
+            "name": "The Marketplace does not find Daily Challenge. What can I do?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Daily Challenge is in the default catalog: open Settings → Marketplace and search for it. It needs Home Assistant 2026.12 or newer, so update Home Assistant first if yours is older. Right after a release it can take a few hours to show up; the Open in Marketplace button on this page also works. If it still does not appear, add it by hand in the Marketplace with Add from link (this needs a GitHub sign-in) and the address https://github.com/Skylolerr/ha-daily-challenge." }
           },
           {
             "@type": "Question",
             "name": "Which Home Assistant version does Daily Challenge need?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Home Assistant 2026.10.0 or newer. The card is installed and registered automatically with the integration." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Home Assistant 2026.12.0 or newer. The card is installed and registered automatically with the integration." }
           },
           {
             "@type": "Question",
@@ -202,7 +202,7 @@
           </nav>
           <h1>Daily Challenge</h1>
           <p class="deck">Daily goals you can count, in Home Assistant.</p>
-          <p class="lead">Daily Challenge tracks amounts you want to reach every day: 20 push-ups, 30 minutes of reading, 8 glasses of water. With streaks, target vs. actual over the whole challenge, a calendar of your days, milestones, a family leaderboard, an optional catch-up mode and its own dashboard cards. Available in the Marketplace and in HACS.</p>
+          <p class="lead">Daily Challenge tracks amounts you want to reach every day: 20 push-ups, 30 minutes of reading, 8 glasses of water. With streaks, target vs. actual over the whole challenge, a calendar of your days, milestones, a family leaderboard, an optional catch-up mode and its own dashboard cards. Available in the Home Assistant Marketplace.</p>
           <div class="actions">
             <a class="btn btn-white" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Skylolerr&amp;repository=ha-daily-challenge&amp;category=integration"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3Z"/></svg>Open in Marketplace</a>
             <a class="btn btn-ghost" href="https://github.com/Skylolerr/ha-daily-challenge"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
@@ -349,25 +349,21 @@ show_celebration: true</code></pre>
     <section class="section tint" id="install" aria-labelledby="install-title">
       <div class="wrap split split-5-7 install-grid">
         <div class="install-side sticky">
-          <h2 id="install-title">Install in four steps</h2>
+          <h2 id="install-title">Install in three steps</h2>
           <p><strong>Beta.</strong> Breaking changes are possible before 1.0. They are always listed in the changelog, and your recorded data is migrated, never dropped.</p>
           <h3>Requirements</h3>
           <ul>
-                    <li>Home Assistant <strong>2026.10.0</strong> or newer.</li>
-                    <li>The <strong>Marketplace</strong>, built into Home Assistant 2026.11 or newer, or <a href="https://hacs.xyz/">HACS</a> on 2026.10 for the installation (or a manual copy, see below).</li>
+                    <li>Home Assistant <strong>2026.12.0</strong> or newer.</li>
+                    <li>The <strong>Marketplace</strong> built into Home Assistant, for the installation (or a manual copy, see below).</li>
                   </ul>
           <p class="manual"><strong>Manual installation:</strong> download <code>daily_challenge.zip</code> from the <a href="https://github.com/Skylolerr/ha-daily-challenge/releases/latest">latest release</a>, extract it to <code>config/<wbr>custom_components/<wbr>daily_challenge/</code> and restart Home Assistant.</p>
         </div>
         <ol class="steps">
           <li>
-            <h3>Install it from the Marketplace or HACS</h3>
-            <p><strong>Home Assistant 2026.11 or newer:</strong> Settings → <strong>Marketplace</strong>, search for <strong>Daily Challenge</strong> and select <strong>Install</strong>. <strong>Home Assistant 2026.10:</strong> open <strong>HACS</strong> in the sidebar, search for <strong>Daily Challenge</strong> and select <strong>Download</strong>. Or click the button: My Home Assistant opens it in your own Home Assistant, in the Marketplace or in HACS.</p>
-            <p><a class="btn btn-solid" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Skylolerr&amp;repository=ha-daily-challenge&amp;category=integration"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3Z"/></svg>Open in Marketplace or HACS</a></p>
+            <h3>Install it from the Marketplace</h3>
+            <p>Settings → <strong>Marketplace</strong>, search for <strong>Daily Challenge</strong> and select <strong>Install</strong>; no restart is needed. Or click the button: My Home Assistant opens it in your own Home Assistant.</p>
+            <p><a class="btn btn-solid" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Skylolerr&amp;repository=ha-daily-challenge&amp;category=integration"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3Z"/></svg>Open in Marketplace</a></p>
             <p class="by-hand">Not found yet? See <a href="#faq">the FAQ</a>.</p>
-          </li>
-          <li>
-            <h3>Restart, only with HACS</h3>
-            <p>The Marketplace needs no restart: after <strong>Install</strong> it goes straight on to the setup. With HACS: Settings → System → the power button at the top right → <strong>Restart Home Assistant</strong>.</p>
           </li>
           <li>
             <h3>Add a challenge</h3>
@@ -442,12 +438,12 @@ show_celebration: true</code></pre>
             <div class="answer"><p>Nothing is reset. Every value is stored with its date, so a new day simply starts empty. Restarts, daylight saving time and Home Assistant being off over midnight are no problem.</p></div>
           </details>
           <details>
-            <summary><h3>The Marketplace or HACS does not find Daily Challenge. What can I do?</h3></summary>
-            <div class="answer"><p>Daily Challenge is in the default catalog. On Home Assistant 2026.11 or newer, open Settings → <strong>Marketplace</strong> and search for it; on 2026.10, search in <strong>HACS</strong>. Right after a release it can take a few hours to show up; the <a href="#install">Open in Marketplace</a> button on this page also works. If it still does not appear, add the repository by hand: in the Marketplace choose <strong>Add from link</strong> (this needs a GitHub sign-in), in HACS open the <strong>⋮</strong> menu and choose <strong>Custom repositories</strong> with the type <strong>Integration</strong>. Enter <code>https://github.com/Skylolerr/ha-daily-challenge</code>, then install it; with HACS, restart Home Assistant afterwards.</p></div>
+            <summary><h3>The Marketplace does not find Daily Challenge. What can I do?</h3></summary>
+            <div class="answer"><p>Daily Challenge is in the default catalog: open Settings → <strong>Marketplace</strong> and search for it. It needs Home Assistant 2026.12 or newer, so update Home Assistant first if yours is older. Right after a release it can take a few hours to show up; the <a href="#install">Open in Marketplace</a> button on this page also works. If it still does not appear, add it by hand in the Marketplace with <strong>Add from link</strong> (this needs a GitHub sign-in) and the address <code>https://github.com/Skylolerr/ha-daily-challenge</code>.</p></div>
           </details>
           <details>
             <summary><h3>Which Home Assistant version does Daily Challenge need?</h3></summary>
-            <div class="answer"><p>Home Assistant <strong>2026.10.0</strong> or newer. The card is installed and registered automatically with the integration.</p></div>
+            <div class="answer"><p>Home Assistant <strong>2026.12.0</strong> or newer. The card is installed and registered automatically with the integration.</p></div>
           </details>
           <details>
             <summary><h3>Can I set an upper limit, such as at most one coffee a day?</h3></summary>
