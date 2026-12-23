@@ -944,7 +944,8 @@ figcaption b {
   margin-top: 48px;
 }
 
-#solar .feature-list + p {
+#solar .feature-list + p,
+#untracked .feature-list + p {
   margin-top: 24px;
 }
 

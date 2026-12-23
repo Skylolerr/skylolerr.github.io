@@ -44,6 +44,8 @@ STILLS = (
     ("efm", "solar-drag", (54,)),  # Balcony solar placed below Garage
     ("efm", "card-colors-editor-light", (171,)),  # all colors picked
     ("efm", "card-colors-editor-dark", (171,)),
+    ("efm", "untracked-create-vertical-light", (48,)),  # Kitchen untracked created
+    ("efm", "untracked-create-vertical-dark", (48,)),
     ("dc", "buttons", (25, 27, 32)),  # +5 reached today's goal, with Undo in the message
     ("dc", "input", (26,)),  # the input with 32 typed
     ("dc", "catch-up", (38, 42, 46)),  # Deficit made up
@@ -185,6 +187,7 @@ def main() -> None:
     parser.add_argument("--efm-0110", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0110")
     parser.add_argument("--efm-0120", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0120")
     parser.add_argument("--efm-0130", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0130")
+    parser.add_argument("--efm-0140", type=Path, default=PROJECTS / "HA Energy Hierarchy" / ".superpowers" / "website-0140")
     parser.add_argument("--derived", action="store_true", help="only rebuild the crops and stills")
     args = parser.parse_args()
     if args.derived:
@@ -206,7 +209,6 @@ def main() -> None:
         webp(src, IMG / "efm" / f"{name}-800.webp", 800)
     for name in ("period", "save", "backups", "water-dark", "sum-meter"):
         webp(efm / f"{name}.png", IMG / "efm" / f"{name}.webp", 1200)
-    webp(efm / "vertical-light.png", IMG / "efm" / "vertical.webp", 1200)
     for name in ("phone-light", "phone-dark"):
         webp(efm / f"{name}.png", IMG / "efm" / f"{name}.webp", 412)
     webp(args.efm_site / "phone-groups-dark.png", IMG / "efm" / "phone-groups.webp", 412)
@@ -232,6 +234,10 @@ def main() -> None:
         for name in ("card-default", "card-colors"):
             webp(args.efm_0130 / f"{name}-{theme}.png", IMG / "efm" / f"{name}-{theme}.webp", 1200)
         animated_webp(args.efm_0130 / f"card-colors-editor-{theme}.gif", IMG / "efm" / f"card-colors-editor-{theme}.webp")
+        # 0.14.0: the vertical view (the overview replaces the old vertical.webp)
+        for name in ("overview-vertical", "untracked-before-vertical", "untracked-device-vertical", "untracked-dialog-vertical"):
+            webp(args.efm_0140 / f"{name}-{theme}.png", IMG / "efm" / f"{name}-{theme}.webp", 1200)
+        animated_webp(args.efm_0140 / f"untracked-create-vertical-{theme}.gif", IMG / "efm" / f"untracked-create-vertical-{theme}.webp")
     animated_webp(efm / "groups.gif", IMG / "efm" / "groups.webp")  # full size: scaling blurs the text and makes the file bigger
 
     # Daily Challenge
