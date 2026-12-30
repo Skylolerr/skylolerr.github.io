@@ -153,7 +153,7 @@ def og_home(logo: Path, icons: list[Image.Image], dst: Path) -> None:
     canvas.paste(mark, (90, 175), mark)
     draw.text((430, 170), "Skylolerr", font=font(True, 104), fill=(13, 27, 42))
     draw.text((434, 315), "Home Assistant integrations,", font=font(False, 40), fill=(70, 84, 102))
-    draw.text((434, 365), "installed with HACS", font=font(False, 40), fill=(70, 84, 102))
+    draw.text((434, 365), "from the Marketplace or with HACS", font=font(False, 40), fill=(70, 84, 102))
     for i, ic in enumerate(icons):
         tile = ic.resize((72, 72), Image.Resampling.LANCZOS)
         canvas.paste(tile, (434 + i * 88, 443), tile)
